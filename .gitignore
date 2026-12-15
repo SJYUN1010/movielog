@@ -49,3 +49,8 @@ app.*.map.json
 
 # Secrets (TMDB Read Access Token 등)
 .env
+
+# 10주차: 서명 파일은 Git에 올리지 않습니다.
+android/key.properties
+*.jks
+*.keystore

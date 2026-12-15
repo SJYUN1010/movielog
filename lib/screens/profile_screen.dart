@@ -12,6 +12,7 @@ import '../widgets/movielog_button.dart';
 import '../widgets/my_ratings_entry_tile.dart';
 import '../widgets/profile_header.dart';
 import '../widgets/stat_item.dart';
+import 'about_screen.dart';
 
 /// 마이페이지입니다. 내 정보는 MainScreen이 불러온 [AuthViewModel.member]를 구독해서 보여줍니다.
 /// 불러오는 동안은 화면 전체에 인디케이터, 실패하면 안내와 "다시 시도"를 보여줍니다.
@@ -35,6 +36,13 @@ class ProfileScreen extends StatelessWidget {
       appBar: CommonAppBar(
         title: '내 프로필',
         actions: [
+          // 10주차: 앱 정보 진입점. 로그아웃 버튼 왼쪽에 둡니다.
+          IconButton(
+            tooltip: '앱 정보',
+            color: AppColors.violet,
+            icon: const Icon(Icons.info_outline),
+            onPressed: () => context.push(AboutScreen.routePath),
+          ),
           TextButton(
             // 로그아웃은 이 기기의 토큰과 내 정보를 지웁니다. 서버 토큰 폐기를 보장하지는 않습니다.
             onPressed: auth.storageCleanupInProgress
