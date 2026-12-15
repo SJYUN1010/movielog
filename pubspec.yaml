@@ -42,6 +42,7 @@ dependencies:
   flutter_dotenv: ^6.0.1
   provider: ^6.1.5+1
   flutter_secure_storage: ^11.2.0
+  package_info_plus: ^10.2.2
 
 dev_dependencies:
   flutter_test:
@@ -53,6 +54,8 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+  flutter_native_splash: ^2.4.8
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -76,3 +79,21 @@ flutter:
     - family: Manrope
       fonts:
         - asset: assets/fonts/Manrope-VariableFont_wght.ttf
+
+# 10주차: 앱 아이콘 생성 설정 (dart run flutter_launcher_icons)
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon/app_icon.png"
+  remove_alpha_ios: true
+  # Challenge B: 어댑티브 아이콘. 전경(투명 배경, 로고는 가운데 약 66% 안)과 배경색을 나눠 지정합니다.
+  adaptive_icon_background: "#FAF9F5"
+  adaptive_icon_foreground: "assets/icon/app_icon_foreground.png"
+
+# 10주차: 네이티브 Splash 생성 설정 (dart run flutter_native_splash:create)
+# 배경색은 1주차 AppColors.warmWhite, 이미지는 앱 아이콘 원본을 그대로 사용합니다.
+flutter_native_splash:
+  color: "#FAF9F5"
+  image: assets/icon/app_icon.png
+  android_12:
+    color: "#FAF9F5"
